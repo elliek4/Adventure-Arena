@@ -11,7 +11,6 @@ class Character:
     
     # method to show characte's attributes
     def show_info(self):
-        print()
         print(f"{self.name} | {self.role} | Health {self.health}/100 | Attack {self.attack_power} | Potions {self.potions} ")
     
     # method to make character attack a target
