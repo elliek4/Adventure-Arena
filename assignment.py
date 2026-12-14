@@ -1,3 +1,6 @@
+# Ellie Khoo
+# AM
+
 from Character import Character
 
 nova = Character("Nova", "warrior", 20)
@@ -102,16 +105,37 @@ def choose_character():
     
     return char
 
-def profile_editing_menu():
-    print()
-    print("=============== EDIT CHARACTER PROFILE ===============")
-    print()
-    print("1. Change name")
-    print("2. Change role")
-    print("3. Change attack power")
-    print("4. Return to main menu")
-    print()
+def profile_editing_menu(char):
 
+    choice = "0"
+    while choice != "4":
+
+        print()
+        print("=============== EDIT CHARACTER PROFILE ===============")
+        print()
+        print("1. Change name")
+        print("2. Change role")
+        print("3. Change attack power")
+        print("4. Return to main menu")
+        print()
+
+        choice = (input("Enter an option: ")).lower()
+
+        if choice not in ["1","2","3","4"]:
+            print("Invalid option!")
+            return
+
+        if choice == "1":
+            char.change_name(update_name())
+            char.show_info()
+        elif choice == "2":
+            char.change_role(update_role())
+            char.show_info()
+        elif choice == "3":
+            char.change_attack_power(update_atk_power())
+            char.show_info()
+
+# get user's first choice to start while loop
 choice = game_menu()
 
 # loops through main menu and calls function for each option chosen
@@ -135,10 +159,23 @@ while choice != "7":
         char = choose_character()
         char.rest()
     elif choice == "6":
-        char = choose_character
+        char = choose_character()
+        profile_editing_menu(char)
 
     choice = game_menu()
 
 print()
 print("Goodbye, thank you for playing!")
 print()
+
+# reflection questions
+
+# 1. The name of my class is Character and the three variables that
+# refer objects to created from it are nova, ember, and ash.
+# 2. In nova.attack(ember), nova is self and ember is target.
+# 3. Ash's health stays the same when Nova attacks Ember because Ash 
+# was not target and was therefore not attacked.
+# 4. If a character with 10 health takes 25 damage, they get knocked down
+# and their health becomes 0, it doesn't go down less than 0.
+# 5. After nova.change_name("Blaze"), the menu displays blaze because
+# it is displaying the name of the character nova which has now become blaze.
